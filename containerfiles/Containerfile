@@ -1,0 +1,29 @@
+FROM alpine:latest as first
+
+WORKDIR /app
+
+RUN apk add --no-cache python3  && \
+	apk add --no-cache python3 py3-pip  && \ 
+	apk add git && \  
+	apk add make
+
+RUN git clone --recurse-submodules https://github.com/nairobilug/nairobilug.or.ke.git 
+
+WORKDIR nairobilug.or.ke/
+
+RUN python3 -m venv nailug && \
+    . nailug/bin/activate && \
+    pip install -r requirements.txt && \
+    make html
+
+ENV PATH="/app/nairobilug.or.ke/nailug/bin:$PATH"   
+
+CMD ["make","serve"]
+
+# Create a new layer with httpd, maybe will reduce image size, but styles are not loading when using httpd to serve the files
+#FROM httpd:latest 
+
+#WORKDIR /app
+
+#COPY --from=first /app/output /var/www/html
+
