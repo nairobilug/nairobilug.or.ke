@@ -5,3 +5,4 @@ __pycache__/
 
 # Pelican output directory
 output/
+nailug_venv/
